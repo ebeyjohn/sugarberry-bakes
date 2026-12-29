@@ -850,165 +850,352 @@ a.hero-meta-item:hover {
 }
 
 /* ==========================================================================
-   Interactive WhatsApp Order Builder
+   Premium Cake Menu Section
    ========================================================================== */
 
-.order-grid {
+.menu-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 32px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
   align-items: start;
 }
 
-.order-form-panel {
+.menu-card {
   background: #fff;
-  border-radius: var(--radius-lg);
-  padding: 34px;
-  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-md);
+  padding: 26px 26px 22px;
+  box-shadow: var(--shadow-sm);
   border: 1px solid rgba(var(--berry-rgb), 0.10);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.24s ease;
 }
 
-.form-row {
+.menu-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.menu-card.hidden {
+  display: none;
+}
+
+.menu-card-featured {
+  grid-column: span 2;
+  background: linear-gradient(180deg, #fff 0%, var(--blush-soft) 100%);
+  border-color: rgba(var(--berry-rgb), 0.16);
+}
+
+.menu-card-featured .menu-list {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 34px;
 }
 
-.field {
-  margin-bottom: 18px;
+.menu-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 8px;
+  border-bottom: 2px dotted rgba(var(--berry-rgb), 0.18);
 }
 
-.field label {
-  display: block;
+.menu-card-head h3 {
+  font-size: 1.32rem;
+  color: var(--berry);
+}
+
+.menu-card-count {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cocoa-soft);
+  background: var(--blush-soft);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 4px;
+  border-bottom: 1px solid rgba(var(--berry-rgb), 0.06);
+  transition: background-color 0.16s ease;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item-name {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--cocoa);
+  flex-shrink: 1;
+}
+
+.menu-item-dots {
+  flex: 1;
+  min-width: 14px;
+  border-bottom: 1.5px dotted rgba(var(--berry-rgb), 0.22);
+  transform: translateY(-3px);
+}
+
+.menu-item-price {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--berry);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.menu-wa-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--blush-soft);
+  color: var(--berry);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.menu-wa-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.menu-wa-btn:hover {
+  background: var(--berry);
+  color: #fff;
+  transform: scale(1.08);
+}
+
+.menu-note {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--cocoa-soft);
+  margin-top: 22px;
+}
+
+/* Also Available Treats Ribbon */
+.treats-bar {
+  margin-top: 34px;
+  background: var(--blush-soft);
+  border: 1.5px dashed rgba(var(--berry-rgb), 0.22);
+  border-radius: var(--radius-md);
+  padding: 22px 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 18px;
+}
+
+.treats-label {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--berry);
+  letter-spacing: 0.02em;
+}
+
+.treats-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.treat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  border: 1px solid rgba(var(--berry-rgb), 0.14);
   font-family: var(--font-display);
   font-size: 0.92rem;
   font-weight: 500;
   color: var(--cocoa);
-  margin-bottom: 7px;
+  box-shadow: 0 3px 10px rgba(124, 24, 72, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.field input,
-.field select,
-.field textarea {
-  width: 100%;
-  padding: 12px 15px;
-  border-radius: 14px;
-  border: 1.5px solid rgba(var(--berry-rgb), 0.18);
-  background: var(--cream);
-  color: var(--cocoa);
-  font-size: 0.96rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-}
-
-.field input:focus,
-.field select:focus,
-.field textarea:focus {
-  outline: none;
+.treat-pill:hover {
+  transform: translateY(-2px);
   border-color: var(--berry);
-  background: #fff;
-  box-shadow: 0 0 0 4px rgba(var(--berry-rgb), 0.10);
-}
-
-.field textarea {
-  resize: vertical;
-  min-height: 88px;
-}
-
-.size-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.size-pill {
-  padding: 8px 14px;
-  border-radius: var(--radius-pill);
-  background: var(--cream);
-  border: 1.5px solid rgba(var(--berry-rgb), 0.16);
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--cocoa-soft);
-  transition: all 0.18s ease;
-}
-
-.size-pill:hover {
-  border-color: var(--pink);
   color: var(--berry);
 }
 
-.size-pill.active {
-  background: var(--berry);
-  border-color: var(--berry);
-  color: #fff;
+/* ==========================================================================
+   Brownies & Sweet Treats Section
+   ========================================================================== */
+
+.brownie-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(var(--berry-rgb), 0.10);
 }
 
-/* Live Order Ticket Preview */
-.order-ticket {
+.brownie-media {
+  position: relative;
+  min-height: 320px;
+  background: #4e2a1d;
+}
+
+.brownie-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brownie-content {
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.brownie-content h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+  margin-bottom: 14px;
+}
+
+.brownie-content p {
+  color: var(--cocoa-soft);
+  font-size: 1.03rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.brownie-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+
+.brownie-tag {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--blush-soft);
+  color: var(--berry);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.brownie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   Simple WhatsApp Order Banner
+   ========================================================================== */
+
+.wa-banner {
   background: var(--berry);
   color: #fff;
   border-radius: var(--radius-lg);
-  padding: 32px 28px;
+  padding: 50px 36px;
+  text-align: center;
   box-shadow: var(--shadow-lg);
   position: relative;
   overflow: hidden;
 }
 
-.order-ticket::before {
+.wa-banner::before,
+.wa-banner::after {
   content: '';
   position: absolute;
-  top: -40px;
-  right: -40px;
-  width: 140px;
-  height: 140px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.08);
   pointer-events: none;
 }
 
-.ticket-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
+.wa-banner::before {
+  width: 190px;
+  height: 190px;
+  top: -70px;
+  right: -50px;
 }
 
-.ticket-head img {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
+.wa-banner::after {
+  width: 150px;
+  height: 150px;
+  bottom: -60px;
+  left: -40px;
+}
+
+.wa-banner-mark {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 18px;
   background: #fff;
   border-radius: 50%;
-  padding: 6px;
+  padding: 9px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
 }
 
-.ticket-head-text h3 {
-  color: #fff;
-  font-size: 1.25rem;
+.wa-banner-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
-.ticket-head-text span {
-  font-size: 0.8rem;
+.wa-banner .eyebrow {
   color: var(--blush);
-  font-weight: 700;
 }
 
-.ticket-preview {
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px dashed rgba(241, 212, 212, 0.55);
-  border-radius: 16px;
-  padding: 16px 18px;
-  font-size: 0.92rem;
-  line-height: 1.65;
+.wa-banner h2 {
   color: #fff;
-  white-space: pre-line;
-  margin-bottom: 22px;
-  min-height: 132px;
+  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+  margin-bottom: 12px;
 }
 
-.ticket-actions {
+.wa-banner p {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 1.05rem;
+  max-width: 520px;
+  margin: 0 auto 28px;
+}
+
+.wa-banner-actions {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.wa-banner-note {
+  margin-top: 18px !important;
+  margin-bottom: 0 !important;
+  font-size: 0.88rem !important;
+  color: var(--blush) !important;
 }
 
 .btn-white {
@@ -1033,13 +1220,6 @@ a.hero-meta-item:hover {
   transform: translateY(-1px);
 }
 
-.ticket-footnote {
-  font-size: 0.8rem;
-  color: var(--blush);
-  text-align: center;
-  margin-top: 14px;
-  opacity: 0.92;
-}
 
 /* ==========================================================================
    About Section
@@ -1465,11 +1645,33 @@ a.hero-meta-item:hover {
 
 @media (max-width: 960px) {
   .hero-grid,
-  .order-grid,
   .about-grid,
-  .contact-grid {
+  .contact-grid,
+  .brownie-card {
     grid-template-columns: 1fr;
     gap: 38px;
+  }
+
+  .brownie-card {
+    gap: 0;
+  }
+
+  .brownie-media {
+    min-height: 260px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-card,
+  .menu-card-featured {
+    grid-column: span 1 !important;
+  }
+
+  .menu-card-featured .menu-list {
+    grid-template-columns: 1fr;
   }
 
   .hero {
@@ -1545,15 +1747,15 @@ a.hero-meta-item:hover {
     padding: 60px 0;
   }
 
-  .form-row {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .order-form-panel,
+  .brownie-content,
+  .wa-banner,
   .contact-card,
   .map-card {
-    padding: 26px 22px;
+    padding: 30px 22px;
+  }
+
+  .menu-card {
+    padding: 22px 20px 18px;
   }
 
   .footer-top,
@@ -1574,6 +1776,14 @@ a.hero-meta-item:hover {
 
   .gallery-grid {
     grid-template-columns: 1fr;
+  }
+
+  .menu-item-name {
+    font-size: 0.96rem;
+  }
+
+  .menu-item-price {
+    font-size: 0.96rem;
   }
 
   .filter-bar {

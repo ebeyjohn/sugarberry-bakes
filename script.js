@@ -1,15 +1,14 @@
 /* ==========================================================================
-   Sugar Berry — Interactive Behaviors
+   SugarBerry Bakes — Interactive Behaviors
    - Sticky header shadow & mobile nav drawer
-   - Cake gallery filtering
-   - Accessible lightbox viewer with keyboard navigation
-   - Live WhatsApp order message builder + copy-to-clipboard
-   - Subtle scroll reveals & toast feedback
+   - Cake gallery & cake menu category filtering
+   - Accessible lightbox viewer with keyboard nav & direct WhatsApp link
+   - Copy phone number & subtle scroll reveals
    ========================================================================== */
 
 (() => {
-  const PHONE = '919656971346';
-  const DISPLAY_PHONE = '9656971346';
+  const PHONE = '918281803693';
+  const DISPLAY_PHONE = '8281803693';
 
   const cakes = [
     {
@@ -17,7 +16,6 @@
       alt: 'Pink ombre fairy butterfly 1st birthday cake for Naksha',
       tag: '1st Birthday · Fairy',
       title: 'Pink Fairy & Butterfly',
-      styleValue: 'Pink Fairy & Butterfly 1st Birthday Cake',
       desc: 'Soft pink ombre buttercream finish accented with gold-trimmed pink butterflies, pearls, blush spheres, and an adorable fairy topper.'
     },
     {
@@ -25,7 +23,6 @@
       alt: 'Blue ombre first birthday cake with handmade doll topper and matching cupcakes for Arvi',
       tag: '1st Birthday · Cupcake Set',
       title: 'Blue Ombre & Cupcakes',
-      styleValue: 'Blue Ombre Cake & Matching Cupcakes',
       desc: 'Smooth sky-blue ombre textured cake paired with a handcrafted fondant figure, gold acrylic name, and matching swirled cupcakes.'
     },
     {
@@ -33,7 +30,6 @@
       alt: 'White first birthday cake with handmade fondant girl, pink bows, daisies, and gold crown 1',
       tag: '1st Birthday · Floral',
       title: 'Pretty Bows & Blossoms',
-      styleValue: 'Pretty Bows & Blossoms Floral Cake',
       desc: 'Clean white frosted cake dotted with tiny hand-sculpted pink fondant bows, blooming flowers, pearls, and a golden crown "1" topper.'
     },
     {
@@ -41,7 +37,6 @@
       alt: 'Two-tier jungle safari birthday cake with lion, elephant, giraffe, zebra, tiger, and monkey for Yohan',
       tag: 'Two-Tier · Jungle',
       title: 'Little Safari Two-Tier',
-      styleValue: 'Little Safari Two-Tier Cake',
       desc: 'A cheerful two-tier celebration cake finished in crisp white and bright jungle green, complete with cute animal friends and fondant leaves.'
     },
     {
@@ -49,7 +44,6 @@
       alt: 'Dinosaur 4th birthday cake with green grass piping and friendly dino toppers for Rithwik',
       tag: 'Kids Theme · Dino',
       title: 'Friendly Dino Adventure',
-      styleValue: 'Friendly Dino Adventure Cake',
       desc: 'Playful dinosaur birthday cake with hand-piped green grass, tiny sugar pearls, palm tree, and smiling baby dino toppers.'
     },
     {
@@ -57,7 +51,6 @@
       alt: 'Safari jeep 3rd birthday cake with lion, monkey, giraffe, tiger, elephant, and zebra for Patrick',
       tag: 'Kids Theme · Safari',
       title: 'Safari Jeep Crew',
-      styleValue: 'Safari Jeep Crew Cake',
       desc: 'All the favorite safari animals riding together in a jeep, topped with a lion, monkey, fondant leaves, and a sparkling gold number.'
     }
   ];
@@ -87,7 +80,7 @@
         document.execCommand('copy');
         showToast(successMsg);
       } catch {
-        showToast('Could not copy automatically — please select and copy.');
+        showToast('Could not copy automatically — please copy manually.');
       }
       document.body.removeChild(ta);
     }
@@ -114,14 +107,14 @@
     });
   });
 
-  // --- Gallery Filters ---
-  const filterChips = document.querySelectorAll('.filter-chip');
+  // --- Cake Gallery Filters ---
+  const galleryChips = document.querySelectorAll('.filter-chip:not(.menu-filter-chip)');
   const cakeCards = document.querySelectorAll('.cake-card');
 
-  filterChips.forEach(chip => {
+  galleryChips.forEach(chip => {
     chip.addEventListener('click', () => {
       const filter = chip.dataset.filter;
-      filterChips.forEach(c => {
+      galleryChips.forEach(c => {
         const active = c === chip;
         c.classList.toggle('active', active);
         c.setAttribute('aria-selected', String(active));
@@ -131,6 +124,31 @@
         const cats = (card.dataset.categories || '').split(' ');
         const match = filter === 'all' || cats.includes(filter);
         card.classList.toggle('hidden', !match);
+      });
+    });
+  });
+
+  // --- Premium Cake Menu Filters ---
+  const menuChips = document.querySelectorAll('.menu-filter-chip');
+  const menuCards = document.querySelectorAll('.menu-card');
+
+  menuChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const filter = chip.dataset.menuFilter;
+      menuChips.forEach(c => {
+        const active = c === chip;
+        c.classList.toggle('active', active);
+        c.setAttribute('aria-selected', String(active));
+      });
+
+      menuCards.forEach(card => {
+        const match = filter === 'all' || card.dataset.menuCat === filter;
+        card.classList.toggle('hidden', !match);
+        if (filter !== 'all' && match) {
+          card.style.gridColumn = 'span 2';
+        } else {
+          card.style.gridColumn = '';
+        }
       });
     });
   });
@@ -156,6 +174,8 @@
     lbTag.textContent = cake.tag;
     lbTitle.textContent = cake.title;
     lbDesc.textContent = cake.desc;
+    const msg = `Hi SugarBerry Bakes! I'd love to order a cake similar to "${cake.title}". Could you share availability and details?`;
+    lbOrderBtn.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
   }
 
   function openLightbox(index) {
@@ -191,86 +211,13 @@
     if (e.key === 'ArrowRight') renderLightbox(currentIdx + 1);
   });
 
-  // --- Interactive Order Message Builder ---
-  const customerName = document.getElementById('customerName');
-  const eventDate = document.getElementById('eventDate');
-  const cakeStyle = document.getElementById('cakeStyle');
-  const cakeMessage = document.getElementById('cakeMessage');
-  const flavorNotes = document.getElementById('flavorNotes');
-  const sizePills = document.querySelectorAll('.size-pill');
-  const ticketPreview = document.getElementById('ticketPreview');
-  const whatsappSendBtn = document.getElementById('whatsappSendBtn');
-  const copyOrderBtn = document.getElementById('copyOrderBtn');
+  // --- Copy Phone Button ---
   const copyPhoneBtn = document.getElementById('copyPhoneBtn');
-
-  let selectedSize = '1 kg';
-
-  // Default min date to today for convenience
-  const today = new Date();
-  const isoToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split('T')[0];
-  eventDate.min = isoToday;
-
-  function formatDate(val) {
-    if (!val) return '';
-    const d = new Date(val + 'T00:00:00');
-    return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-  }
-
-  function buildOrderMessage() {
-    const lines = ['Hi Sugar Berry! I would love to order a homemade cake.'];
-    if (customerName.value.trim()) lines.push(`Name: ${customerName.value.trim()}`);
-    lines.push(`Style: ${cakeStyle.value}`);
-    lines.push(`Size: ${selectedSize}`);
-    if (eventDate.value) lines.push(`Date: ${formatDate(eventDate.value)}`);
-    if (cakeMessage.value.trim()) lines.push(`Message on cake: "${cakeMessage.value.trim()}"`);
-    if (flavorNotes.value.trim()) lines.push(`Notes: ${flavorNotes.value.trim()}`);
-    lines.push('Could you please share availability and pricing? Thank you!');
-    return lines.join('\n');
-  }
-
-  function updateOrderPreview() {
-    const msg = buildOrderMessage();
-    ticketPreview.textContent = msg;
-    whatsappSendBtn.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
-  }
-
-  sizePills.forEach(pill => {
-    pill.addEventListener('click', () => {
-      sizePills.forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-      selectedSize = pill.dataset.size;
-      updateOrderPreview();
+  if (copyPhoneBtn) {
+    copyPhoneBtn.addEventListener('click', () => {
+      copyText(DISPLAY_PHONE, `Phone number ${DISPLAY_PHONE} copied!`);
     });
-  });
-
-  [customerName, eventDate, cakeStyle, cakeMessage, flavorNotes].forEach(el => {
-    el.addEventListener('input', updateOrderPreview);
-    el.addEventListener('change', updateOrderPreview);
-  });
-
-  // Clicking "Request Similar Cake" inside the Lightbox pre-fills the Order Builder!
-  lbOrderBtn.addEventListener('click', () => {
-    const cake = cakes[currentIdx];
-    cakeStyle.value = cake.styleValue;
-    if (cake.styleValue.includes('Two-Tier')) {
-      sizePills.forEach(p => p.classList.toggle('active', p.dataset.size === 'Two-Tier'));
-      selectedSize = 'Two-Tier';
-    }
-    updateOrderPreview();
-    closeLightbox();
-    document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
-    showToast(`Selected "${cake.title}" for your order note!`);
-  });
-
-  copyOrderBtn.addEventListener('click', () => {
-    copyText(buildOrderMessage(), 'Order note copied! Paste it in Instagram DM or WhatsApp.');
-  });
-
-  copyPhoneBtn.addEventListener('click', () => {
-    copyText(DISPLAY_PHONE, 'Phone number 9656971346 copied!');
-  });
-
-  updateOrderPreview();
+  }
 
   // --- Subtle Scroll Reveal ---
   const reveals = document.querySelectorAll('.reveal');
