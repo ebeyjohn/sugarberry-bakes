@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sugar Berry — Fresh Home Baked Cakes | Ramamangalam</title>
+  <meta name="description" content="Sugar Berry crafts fresh, adorable home-baked custom cakes, first birthday cakes, fondant toppers, and cupcakes in Ooramana P.O, Ramamangalam. Defending deliciousness!" />
+  <meta property="og:title" content="Sugar Berry — Fresh Home Baked Cakes" />
+  <meta property="og:description" content="Custom birthday cakes, cute fondant toppers, and matching cupcakes baked fresh at home in Ooramana P.O, Ramamangalam." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+
+  <!-- Playful rounded Google Fonts matching the Sugar Berry wordmark -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Sugar Berry home">
+        <img src="assets/logo-mark.png" alt="Sugar Berry cake mark" class="brand-mark" width="40" height="40" />
+        <div class="brand-text">
+          <span class="brand-name">Sugar <span>Berry</span></span>
+          <span class="brand-sub">Defending Deliciousness</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#gallery" class="nav-link">Our Cakes</a>
+        <a href="#how-to-order" class="nav-link">How to Order</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#find-us" class="nav-link">Find Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#order" class="btn btn-primary btn-sm" id="navOrderBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          Order a Cake
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="#gallery" class="nav-link">Our Cakes</a>
+    <a href="#how-to-order" class="nav-link">How to Order</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#find-us" class="nav-link">Find Us</a>
+    <a href="#order" class="btn btn-primary btn-full">Build Your Cake Order</a>
+  </nav>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Welcome to Sugar Berry">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Fresh Home Baked Cakes</span>
+          <h1>Sweet little cakes, baked with <span class="accent">berry</span> much love.</h1>
+          <p class="hero-lead">
+            Custom birthday cakes, handcrafted fondant toppers, and matching cupcakes made fresh to order from our home kitchen in Ooramana, Ramamangalam.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#order" class="btn btn-primary" id="heroOrderBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              Order Your Cake
+            </a>
+            <a href="#gallery" class="btn btn-soft" id="heroGalleryBtn">
+              See Our Cakes
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <a href="https://www.instagram.com/sugarberry_bakes?hvrq=YWpqNzd6cGtidHFh" target="_blank" rel="noopener noreferrer" class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+              @sugarberry_bakes
+            </a>
+            <a href="https://maps.app.goo.gl/iMBBjoRUoYq9gPYU7?g_st=ac" target="_blank" rel="noopener noreferrer" class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Ooramana P.O, Ramamangalam
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Featured Sugar Berry cakes">
+          <span class="sprinkle sprinkle-1" aria-hidden="true"></span>
+          <span class="sprinkle sprinkle-2" aria-hidden="true"></span>
+          <span class="sprinkle sprinkle-3" aria-hidden="true"></span>
+
+          <div class="hero-arch">
+            <img src="assets/cake-fairy-butterfly.jpg" alt="Pink ombre fairy butterfly 1st birthday cake by Sugar Berry" width="819" height="1023" fetchpriority="high" />
+          </div>
+          <div class="hero-float hero-float-left">
+            <img src="assets/cake-blue-ombre.jpg" alt="Blue ombre first birthday cake with matching cupcakes" width="819" height="1024" />
+          </div>
+          <div class="hero-float hero-float-right">
+            <img src="assets/cake-floral-bow.jpg" alt="White cake with handmade pink bows and flowers" width="744" height="930" />
+          </div>
+          <img src="assets/badge-round.png" alt="Sugar Berry Fresh Home Baked Cakes badge" class="hero-badge-stamp" width="98" height="98" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Scalloped Frosting Divider into Blush Gallery -->
+    <div class="wave-divider" aria-hidden="true" style="background: var(--cream);">
+      <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+        <path d="M0,20 Q30,0 60,20 T120,20 T180,20 T240,20 T300,20 T360,20 T420,20 T480,20 T540,20 T600,20 T660,20 T720,20 T780,20 T840,20 T900,20 T960,20 T1020,20 T1080,20 T1140,20 T1200,20 L1200,40 L0,40 Z" fill="#fcf0f2"/>
+      </svg>
+    </div>
+
+    <!-- Cake Gallery -->
+    <section class="section section-blush" id="gallery" aria-labelledby="galleryHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Sweet Creations</span>
+          <h2 id="galleryHeading">Cakes straight from our kitchen</h2>
+          <p>Tap any cake to take a closer look, or request a similar style for your own celebration.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter cakes by theme">
+          <button class="filter-chip active" data-filter="all" type="button" role="tab" aria-selected="true">All Cakes</button>
+          <button class="filter-chip" data-filter="first-birthday" type="button" role="tab" aria-selected="false">1st Birthdays</button>
+          <button class="filter-chip" data-filter="fairy-floral" type="button" role="tab" aria-selected="false">Fairy &amp; Floral</button>
+          <button class="filter-chip" data-filter="jungle-dino" type="button" role="tab" aria-selected="false">Jungle &amp; Dino</button>
+          <button class="filter-chip" data-filter="two-tier" type="button" role="tab" aria-selected="false">Two-Tier</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Cake 1 -->
+          <article class="cake-card reveal" data-categories="first-birthday fairy-floral">
+            <button class="cake-photo-btn" type="button" data-index="0" aria-label="View Pink Fairy Butterfly Cake">
+              <img src="assets/cake-fairy-butterfly.jpg" alt="Pink ombre fairy butterfly 1st birthday cake for Naksha" loading="lazy" />
+              <span class="cake-zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </span>
+            </button>
+            <div class="cake-info">
+              <span class="cake-tag">1st Birthday · Fairy</span>
+              <h3>Pink Fairy &amp; Butterfly</h3>
+              <p>Soft pink ombre finish with gold-trimmed butterflies, pearls, and sweet fairy accents.</p>
+            </div>
+          </article>
+
+          <!-- Cake 2 -->
+          <article class="cake-card reveal" data-categories="first-birthday">
+            <button class="cake-photo-btn" type="button" data-index="1" aria-label="View Blue Ombre Cake and Cupcakes">
+              <img src="assets/cake-blue-ombre.jpg" alt="Blue ombre first birthday cake with handmade doll topper and matching cupcakes for Arvi" loading="lazy" />
+              <span class="cake-zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </span>
+            </button>
+            <div class="cake-info">
+              <span class="cake-tag">1st Birthday · Cupcake Set</span>
+              <h3>Blue Ombre &amp; Cupcakes</h3>
+              <p>Dreamy sky-blue waves with a handmade fondant topper, gold acrylic name, and swirled cupcakes.</p>
+            </div>
+          </article>
+
+          <!-- Cake 3 -->
+          <article class="cake-card reveal" data-categories="first-birthday fairy-floral">
+            <button class="cake-photo-btn" type="button" data-index="2" aria-label="View Floral Bow Princess Cake">
+              <img src="assets/cake-floral-bow.jpg" alt="White first birthday cake with handmade fondant girl, pink bows, daisies, and gold crown 1" loading="lazy" />
+              <span class="cake-zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </span>
+            </button>
+            <div class="cake-info">
+              <span class="cake-tag">1st Birthday · Floral</span>
+              <h3>Pretty Bows &amp; Blossoms</h3>
+              <p>Tiny hand-sculpted pink bows, cascading flowers, pearls, and a golden balloon topper.</p>
+            </div>
+          </article>
+
+          <!-- Cake 4 -->
+          <article class="cake-card reveal" data-categories="jungle-dino two-tier">
+            <button class="cake-photo-btn" type="button" data-index="3" aria-label="View Two-Tier Jungle Safari Cake">
+              <img src="assets/cake-safari-tier.jpg" alt="Two-tier jungle safari birthday cake with lion, elephant, giraffe, zebra, tiger, and monkey for Yohan" loading="lazy" />
+              <span class="cake-zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </span>
+            </button>
+            <div class="cake-info">
+              <span class="cake-tag">Two-Tier · Jungle</span>
+              <h3>Little Safari Two-Tier</h3>
+              <p>A joyful two-tier celebration cake dressed with cute jungle friends and leafy accents.</p>
+            </div>
+          </article>
+
+          <!-- Cake 5 -->
+          <article class="cake-card reveal" data-categories="jungle-dino">
+            <button class="cake-photo-btn" type="button" data-index="4" aria-label="View Dino Adventure Cake">
+              <img src="assets/cake-dino.jpg" alt="Dinosaur 4th birthday cake with green grass piping and friendly dino toppers for Rithwik" loading="lazy" />
+              <span class="cake-zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </span>
+            </button>
+            <div class="cake-info">
+              <span class="cake-tag">Kids Theme · Dino</span>
+              <h3>Friendly Dino Adventure</h3>
+              <p>Crisp white frosting trimmed with piped grass, sugar pearls, and playful baby dinos.</p>
+            </div>
+          </article>
+
+          <!-- Cake 6 -->
+          <article class="cake-card reveal" data-categories="jungle-dino">
+            <button class="cake-photo-btn" type="button" data-index="5" aria-label="View Safari Jeep 3rd Birthday Cake">
+              <img src="assets/cake-safari-jeep.jpg" alt="Safari jeep 3rd birthday cake with lion, monkey, giraffe, tiger, elephant, and zebra for Patrick" loading="lazy" />
+              <span class="cake-zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </span>
+            </button>
+            <div class="cake-info">
+              <span class="cake-tag">Kids Theme · Safari</span>
+              <h3>Safari Jeep Crew</h3>
+              <p>Cheerful safari animals riding together in a jeep, topped with a sparkling gold number.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="gallery-footer-note reveal">
+          <a href="https://www.instagram.com/sugarberry_bakes?hvrq=YWpqNzd6cGtidHFh" target="_blank" rel="noopener noreferrer" class="ig-pill-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+            See more bakes on @sugarberry_bakes
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scalloped Frosting Divider into Cream -->
+    <div class="wave-divider" aria-hidden="true" style="background: var(--blush-soft);">
+      <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+        <path d="M0,20 Q30,40 60,20 T120,20 T180,20 T240,20 T300,20 T360,20 T420,20 T480,20 T540,20 T600,20 T660,20 T720,20 T780,20 T840,20 T900,20 T960,20 T1020,20 T1080,20 T1140,20 T1200,20 L1200,40 L0,40 Z" fill="#fffafb"/>
+      </svg>
+    </div>
+
+    <!-- How to Order -->
+    <section class="section section-cream" id="how-to-order" aria-labelledby="stepsHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Simple &amp; Sweet</span>
+          <h2 id="stepsHeading">How ordering works</h2>
+          <p>Every Sugar Berry cake is baked fresh in small batches just for your special day.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <div class="step-num">1</div>
+            <h3>Pick a theme</h3>
+            <p>Choose one of our designs above or send us your inspiration photo, colors, or character idea.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-num">2</div>
+            <h3>Share your details</h3>
+            <p>Send us your celebration date, cake size, flavor wish, and the name you'd like on top.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-num">3</div>
+            <h3>Freshly baked for you</h3>
+            <p>We confirm your custom quote on WhatsApp and bake it fresh for pickup in Ramamangalam.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Order Message Builder -->
+    <section class="section section-blush" id="order" aria-labelledby="orderHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Custom Cake Inquiry</span>
+          <h2 id="orderHeading">Build your cake message</h2>
+          <p>Fill in a few quick details and we'll write a ready-to-send message for WhatsApp or Instagram DM.</p>
+        </div>
+
+        <div class="order-grid reveal">
+          <form class="order-form-panel" id="orderForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="customerName">Your name</label>
+                <input type="text" id="customerName" placeholder="e.g., Ananya" autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="eventDate">Celebration date</label>
+                <input type="date" id="eventDate" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cakeStyle">Cake style / theme</label>
+              <select id="cakeStyle">
+                <option value="Custom Theme Cake">Custom Theme Cake</option>
+                <option value="Pink Fairy & Butterfly 1st Birthday Cake">Pink Fairy &amp; Butterfly</option>
+                <option value="Blue Ombre Cake & Matching Cupcakes">Blue Ombre &amp; Cupcakes</option>
+                <option value="Pretty Bows & Blossoms Floral Cake">Pretty Bows &amp; Blossoms</option>
+                <option value="Little Safari Two-Tier Cake">Little Safari Two-Tier</option>
+                <option value="Friendly Dino Adventure Cake">Friendly Dino Adventure</option>
+                <option value="Safari Jeep Crew Cake">Safari Jeep Crew</option>
+                <option value="Cupcakes Box">Cupcakes Box</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Approximate size</label>
+              <div class="size-pills" id="sizePills" role="radiogroup" aria-label="Cake size">
+                <button type="button" class="size-pill" data-size="0.5 kg">0.5 kg</button>
+                <button type="button" class="size-pill active" data-size="1 kg">1 kg</button>
+                <button type="button" class="size-pill" data-size="1.5 kg">1.5 kg</button>
+                <button type="button" class="size-pill" data-size="2 kg">2 kg</button>
+                <button type="button" class="size-pill" data-size="Two-Tier">Two-Tier</button>
+                <button type="button" class="size-pill" data-size="Cupcake Set">Cupcake Set</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cakeMessage">Name or message on cake</label>
+              <input type="text" id="cakeMessage" placeholder="e.g., Happy 1st Birthday Maya!" />
+            </div>
+
+            <div class="field" style="margin-bottom: 0;">
+              <label for="flavorNotes">Flavor &amp; design notes</label>
+              <textarea id="flavorNotes" placeholder="Tell us your favorite flavor, color palette, or extra cupcakes..."></textarea>
+            </div>
+          </form>
+
+          <aside class="order-ticket" aria-label="Live order message preview">
+            <div class="ticket-head">
+              <img src="assets/logo-mark.png" alt="" width="44" height="44" />
+              <div class="ticket-head-text">
+                <h3>Your Sugar Berry Note</h3>
+                <span>Ready to send to +91 96569 71346</span>
+              </div>
+            </div>
+
+            <div class="ticket-preview" id="ticketPreview"></div>
+
+            <div class="ticket-actions">
+              <a href="https://wa.me/919656971346" target="_blank" rel="noopener noreferrer" class="btn btn-white btn-full" id="whatsappSendBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+                Send on WhatsApp
+              </a>
+              <button type="button" class="btn btn-ghost-light btn-full" id="copyOrderBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                Copy Message for Instagram DM
+              </button>
+            </div>
+            <p class="ticket-footnote">We'll reply with availability and your custom quote.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section section-cream" id="about" aria-labelledby="aboutHeading">
+      <div class="container about-grid reveal">
+        <div class="about-badge-wrap">
+          <img src="assets/badge-round.png" alt="Sugar Berry round emblem: Fresh Home Baked Cakes, Contact 9656971346, Ooramana P.O, Ramamangalam" class="about-badge" loading="lazy" />
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">Our Home Kitchen</span>
+          <h2 id="aboutHeading">Defending deliciousness, one bake at a time.</h2>
+          <p>
+            Sugar Berry started with a simple love for baking warm, joyful cakes right from our home kitchen in Ooramana, Ramamangalam. Whether it's a baby's very first birthday, a playful jungle theme, or a sweet box of swirled cupcakes, every order is crafted with personal care.
+          </p>
+          <p>
+            We love turning your favorite colors, characters, and little ideas into a centerpiece that looks adorable on the table and tastes just like home.
+          </p>
+          <div class="about-highlights">
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              Homemade to order
+            </span>
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Custom toppers &amp; themes
+            </span>
+            <span class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Baked fresh for your date
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Find Us & Contact -->
+    <section class="section section-blush" id="find-us" aria-labelledby="findUsHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Say Hello</span>
+          <h2 id="findUsHeading">Visit or message Sugar Berry</h2>
+          <p>We'd love to bake something sweet for your next birthday or family gathering.</p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-card">
+            <div class="contact-list">
+              <div class="contact-row">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="contact-row-label">Phone &amp; WhatsApp</div>
+                  <div class="contact-row-value">
+                    <a href="tel:+919656971346">9656971346</a>
+                    <button type="button" class="mini-copy-btn" id="copyPhoneBtn">Copy</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="contact-row-label">Instagram</div>
+                  <div class="contact-row-value">
+                    <a href="https://www.instagram.com/sugarberry_bakes?hvrq=YWpqNzd6cGtidHFh" target="_blank" rel="noopener noreferrer">@sugarberry_bakes</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="contact-row-label">Pickup Location</div>
+                  <div class="contact-row-value">
+                    Ooramana P.O, Ramamangalam
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="https://wa.me/919656971346?text=Hi%20Sugar%20Berry!%20I%20would%20love%20to%20enquire%20about%20a%20cake." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Chat on WhatsApp</a>
+              <a href="tel:+919656971346" class="btn btn-soft btn-sm">Call Us</a>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-pin-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <h3>Find us on Google Maps</h3>
+            <p>Ooramana P.O, Ramamangalam — tap below for exact directions straight to our home bakery pickup spot.</p>
+            <a href="https://maps.app.goo.gl/iMBBjoRUoYq9gPYU7?g_st=ac" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Open Google Maps
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scalloped Frosting Divider into Berry Footer -->
+  <div class="wave-divider" aria-hidden="true" style="background: var(--blush-soft);">
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+      <path d="M0,20 Q30,0 60,20 T120,20 T180,20 T240,20 T300,20 T360,20 T420,20 T480,20 T540,20 T600,20 T660,20 T720,20 T780,20 T840,20 T900,20 T960,20 T1020,20 T1080,20 T1140,20 T1200,20 L1200,40 L0,40 Z" fill="#cc0e74"/>
+    </svg>
+  </div>
+
+  <!-- Berry Magenta Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#top" aria-label="Back to top">
+          <img src="assets/logo-horizontal-white.png" alt="Sugar Berry — Defending Deliciousness" class="footer-logo" width="210" height="92" />
+        </a>
+
+        <div class="footer-links">
+          <a href="#gallery">Our Cakes</a>
+          <a href="#how-to-order">How to Order</a>
+          <a href="#order">Order Builder</a>
+          <a href="https://www.instagram.com/sugarberry_bakes?hvrq=YWpqNzd6cGtidHFh" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://maps.app.goo.gl/iMBBjoRUoYq9gPYU7?g_st=ac" target="_blank" rel="noopener noreferrer">Google Maps</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Sugar Berry · Fresh Home Baked Cakes</span>
+        <span>Ooramana P.O, Ramamangalam · 9656971346</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous cake">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="lightbox-media">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <div class="lightbox-body">
+        <span class="eyebrow" id="lightboxTag"></span>
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+        <div class="lightbox-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="lightboxOrderBtn">Request Similar Cake</button>
+          <a href="https://www.instagram.com/sugarberry_bakes?hvrq=YWpqNzd6cGtidHFh" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">Instagram</a>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next cake">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
