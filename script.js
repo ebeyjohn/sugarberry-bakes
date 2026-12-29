@@ -219,6 +219,93 @@
     });
   }
 
+  // --- Frosting Scroll Progress Ribbon ---
+  const progressBar = document.getElementById('frostingProgress');
+  if (progressBar) {
+    const updateProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+      progressBar.style.width = `${pct}%`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  // --- Celebratory Sprinkle Confetti Burst ---
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sprinkleColors = ['#cc0e74', '#e6739f', '#f5b3cb', '#f1d4d4', '#ffd166', '#ffffff'];
+
+  function burstSprinkles(originX, originY, count = 24) {
+    if (reducedMotion) return;
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('span');
+      el.className = 'confetti-sprinkle';
+      const isRound = i % 4 === 0;
+      const w = isRound ? 7 + Math.random() * 4 : 11 + Math.random() * 6;
+      const h = isRound ? w : 5 + Math.random() * 2;
+      el.style.width = `${w}px`;
+      el.style.height = `${h}px`;
+      el.style.background = sprinkleColors[i % sprinkleColors.length];
+      document.body.appendChild(el);
+
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+      const speed = 75 + Math.random() * 135;
+      const dx = Math.cos(angle) * speed;
+      const dy = Math.sin(angle) * speed - 95;
+      const rot = (Math.random() - 0.5) * 540;
+      const dur = 950 + Math.random() * 550;
+
+      if (el.animate) {
+        el.animate([
+          { transform: `translate(${originX}px, ${originY}px) rotate(0deg) scale(1)`, opacity: 1 },
+          { transform: `translate(${originX + dx * 0.72}px, ${originY + dy * 0.55}px) rotate(${rot * 0.6}deg) scale(1)`, opacity: 1, offset: 0.45 },
+          { transform: `translate(${originX + dx}px, ${originY + dy + 220}px) rotate(${rot}deg) scale(0.45)`, opacity: 0 }
+        ], { duration: dur, easing: 'cubic-bezier(0.22, 0.85, 0.36, 1)', fill: 'forwards' }).onfinish = () => el.remove();
+      } else {
+        el.remove();
+      }
+    }
+  }
+
+  // Interactive Birthday Cake Candle ("Blow out the candle!")
+  const wishCakeBtn = document.getElementById('wishCakeBtn');
+  const wishCakeHint = document.getElementById('wishCakeHint');
+  if (wishCakeBtn) {
+    wishCakeBtn.addEventListener('click', () => {
+      const blownOut = wishCakeBtn.classList.toggle('blown-out');
+      wishCakeBtn.classList.remove('popping');
+      void wishCakeBtn.offsetWidth;
+      wishCakeBtn.classList.add('popping');
+
+      const rect = wishCakeBtn.getBoundingClientRect();
+      burstSprinkles(rect.left + rect.width / 2, rect.top + 28, blownOut ? 32 : 16);
+      if (blownOut) {
+        if (wishCakeHint) wishCakeHint.textContent = 'Tap to relight the candle';
+        showToast('Make a wish! Ready to bake your celebration cake!');
+      } else {
+        if (wishCakeHint) wishCakeHint.textContent = 'Tap the cake to blow out the candle';
+        showToast('Candle relit! Sweet wishes ahead!');
+      }
+    });
+  }
+
+  // Floating Mini Cupcake Sprinkle Button
+  const sprinkleFab = document.getElementById('sprinkleFab');
+  if (sprinkleFab) {
+    sprinkleFab.addEventListener('click', () => {
+      const rect = sprinkleFab.getBoundingClientRect();
+      burstSprinkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+    });
+  }
+
+  // Subtle sprinkle pop when tapping any WhatsApp order button
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(link => {
+    link.addEventListener('click', () => {
+      const rect = link.getBoundingClientRect();
+      burstSprinkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 14);
+    });
+  });
+
   // --- Subtle Scroll Reveal ---
   const reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
@@ -236,3 +323,4 @@
     reveals.forEach(el => el.classList.add('visible'));
   }
 })();
+
