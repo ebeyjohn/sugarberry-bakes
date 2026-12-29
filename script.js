@@ -107,6 +107,64 @@
     });
   });
 
+  // --- Compact Showcase Tabs (Flavors & Rates, Cake Photos, Brownies, About Us) ---
+  const showcaseTabs = document.querySelectorAll('.showcase-tab');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+  const showcaseSection = document.getElementById('showcase');
+
+  function activateTab(tabName, { scroll = false, focusTab = false } = {}) {
+    if (!tabName) return;
+    let found = null;
+    showcaseTabs.forEach(tab => {
+      const active = tab.dataset.tab === tabName;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', String(active));
+      if (active) found = tab;
+    });
+    if (!found) return;
+
+    tabPanels.forEach(panel => {
+      const active = panel.id === `tab-${tabName}`;
+      panel.classList.toggle('active', active);
+      panel.hidden = !active;
+    });
+
+    if (focusTab) found.focus();
+    if (scroll && showcaseSection) {
+      showcaseSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  showcaseTabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activateTab(tab.dataset.tab));
+    tab.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        const next = showcaseTabs[(idx + 1) % showcaseTabs.length];
+        activateTab(next.dataset.tab, { focusTab: true });
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const prev = showcaseTabs[(idx - 1 + showcaseTabs.length) % showcaseTabs.length];
+        activateTab(prev.dataset.tab, { focusTab: true });
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-tab-jump]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      activateTab(el.dataset.tabJump, { scroll: true });
+    });
+  });
+
+  // Support deep links like #tab-gallery / #tab-brownies / #tab-about / #tab-menu
+  const initialHash = window.location.hash.replace('#', '');
+  if (['menu', 'gallery', 'brownies', 'about'].includes(initialHash)) {
+    activateTab(initialHash);
+  } else if (initialHash.startsWith('tab-')) {
+    activateTab(initialHash.slice(4));
+  }
+
   // --- Cake Gallery Filters ---
   const galleryChips = document.querySelectorAll('.filter-chip:not(.menu-filter-chip)');
   const cakeCards = document.querySelectorAll('.cake-card');
