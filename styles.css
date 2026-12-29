@@ -2187,5 +2187,374 @@ a.hero-meta-item:hover {
   .brownie-media::after {
     display: none;
   }
+  .hero-anim,
+  .accent-sparkle,
+  .ambient-sprinkle,
+  .ambient-doodle,
+  .hero-promise-chip,
+  .hero .accent::after {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
+
+/* ==========================================================================
+   Hero Copy Animations, Ambient Sprinkles & Homemade Promise Details
+   ========================================================================== */
+
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.ambient-sprinkle {
+  position: absolute;
+  border-radius: 999px;
+  opacity: 0.45;
+  will-change: transform;
+}
+
+.amb-1 {
+  width: 14px;
+  height: 6px;
+  background: var(--berry);
+  top: 10%;
+  left: 7%;
+  transform: rotate(24deg);
+  animation: ambDriftA 6.2s ease-in-out infinite;
+}
+
+.amb-2 {
+  width: 11px;
+  height: 11px;
+  background: var(--pink);
+  top: 22%;
+  right: 8%;
+  opacity: 0.42;
+  animation: ambDriftB 5.6s ease-in-out infinite;
+}
+
+.amb-3 {
+  width: 16px;
+  height: 6px;
+  background: #ffd166;
+  top: 52%;
+  left: 5%;
+  opacity: 0.65;
+  transform: rotate(-28deg);
+  animation: ambDriftA 7s ease-in-out infinite reverse;
+}
+
+.amb-4 {
+  width: 12px;
+  height: 5px;
+  background: var(--pink);
+  top: 66%;
+  right: 7%;
+  transform: rotate(35deg);
+  animation: ambDriftB 6.4s ease-in-out infinite;
+}
+
+.amb-5 {
+  width: 9px;
+  height: 9px;
+  background: var(--blush);
+  border: 2px solid var(--pink);
+  top: 29%;
+  right: 3%;
+  animation: ambDriftA 5.8s ease-in-out infinite;
+}
+
+.amb-6 {
+  width: 13px;
+  height: 5px;
+  background: var(--berry);
+  opacity: 0.25;
+  bottom: 18%;
+  left: 11%;
+  transform: rotate(15deg);
+  animation: ambDriftB 6.8s ease-in-out infinite;
+}
+
+.ambient-doodle {
+  position: absolute;
+  filter: drop-shadow(0 6px 12px rgba(124, 24, 72, 0.08));
+}
+
+.amb-cupcake {
+  width: 44px;
+  height: 44px;
+  top: 18px;
+  right: 22px;
+  opacity: 0.85;
+  animation: doodleFloatA 5.8s ease-in-out infinite;
+}
+
+.amb-berry {
+  width: 34px;
+  height: 34px;
+  top: 28px;
+  left: 18px;
+  opacity: 0.8;
+  animation: doodleFloatB 6.4s ease-in-out infinite;
+}
+
+.amb-heart {
+  width: 24px;
+  height: 24px;
+  top: 34%;
+  left: 10px;
+  animation: sparkleTwinkle 4.4s ease-in-out infinite;
+}
+
+.amb-star {
+  width: 22px;
+  height: 22px;
+  top: 44%;
+  right: 16px;
+  animation: sparkleTwinkle 3.8s ease-in-out infinite 0.7s;
+}
+
+@keyframes ambDriftA {
+  0%, 100% { transform: translateY(0) rotate(22deg); }
+  50% { transform: translateY(-10px) rotate(36deg); }
+}
+
+@keyframes ambDriftB {
+  0%, 100% { transform: translateY(0) rotate(-18deg); }
+  50% { transform: translateY(9px) rotate(-4deg); }
+}
+
+/* On desktop keep hero ambient doodles softly tucked away from center photo collage */
+@media (min-width: 961px) {
+  .amb-cupcake {
+    top: 26px;
+    left: 44%;
+    right: auto;
+  }
+  .amb-berry {
+    top: 34px;
+    left: 34px;
+  }
+  .amb-heart {
+    top: 78%;
+    left: 40%;
+  }
+  .amb-star {
+    top: 14%;
+    right: 36px;
+  }
+}
+
+/* Staggered soft entrance animation for hero copy */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-anim {
+  opacity: 0;
+  animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-d1 { animation-delay: 0.05s; }
+.hero-d2 { animation-delay: 0.14s; }
+.hero-d3 { animation-delay: 0.24s; }
+.hero-d4 { animation-delay: 0.34s; }
+.hero-d5 { animation-delay: 0.44s; }
+.hero-d6 { animation-delay: 0.54s; }
+
+/* Cute sparkle & soft blush underline on "perfection" */
+.hero h1 .accent {
+  position: relative;
+  display: inline-block;
+}
+
+.hero h1 .accent::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 2px;
+  height: 10px;
+  background: rgba(230, 115, 159, 0.24);
+  border-radius: 99px;
+  z-index: -1;
+  transform-origin: left center;
+  animation: underlineDraw 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+}
+
+@keyframes underlineDraw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.accent-sparkle {
+  position: absolute;
+  top: -8px;
+  right: -16px;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  animation: sparkleTwinkle 2.8s ease-in-out infinite;
+}
+
+/* Homemade Promise Chips right in the Hero */
+.hero-promises {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.hero-promise-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(var(--berry-rgb), 0.16);
+  color: var(--cocoa);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(124, 24, 72, 0.05);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.hero-promise-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--berry);
+  box-shadow: 0 8px 16px rgba(204, 14, 116, 0.10);
+}
+
+.hero-promise-chip svg {
+  width: 14px;
+  height: 14px;
+  color: var(--berry);
+  flex-shrink: 0;
+}
+
+@media (max-width: 960px) {
+  .hero-promises {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-promise-chip {
+    font-size: 0.78rem;
+    padding: 6px 11px;
+  }
+
+  .amb-cupcake {
+    width: 38px;
+    height: 38px;
+    top: 12px;
+    right: 12px;
+  }
+
+  .amb-berry {
+    width: 28px;
+    height: 28px;
+    top: 14px;
+    left: 10px;
+  }
+
+  .accent-sparkle {
+    width: 16px;
+    height: 16px;
+    top: -6px;
+    right: -13px;
+  }
+}
+
+/* About Section — 4-Card Homemade Promise Grid */
+.promise-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.promise-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 16px 16px 15px;
+  border: 1px solid rgba(var(--berry-rgb), 0.10);
+  box-shadow: 0 5px 16px rgba(124, 24, 72, 0.05);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.24s ease,
+              border-color 0.2s ease;
+}
+
+.promise-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(var(--berry-rgb), 0.24);
+  box-shadow: var(--shadow-sm);
+}
+
+.promise-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--blush-soft);
+  color: var(--berry);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, color 0.2s ease;
+}
+
+.promise-card:hover .promise-icon {
+  transform: rotate(-8deg) scale(1.08);
+  background: var(--berry);
+  color: #fff;
+}
+
+.promise-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.promise-card h3 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--cocoa);
+  margin-bottom: 3px;
+}
+
+.promise-card p {
+  font-size: 0.85rem;
+  line-height: 1.48;
+  color: var(--cocoa-soft);
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .promise-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 
