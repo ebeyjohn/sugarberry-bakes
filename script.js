@@ -112,7 +112,7 @@
   const tabPanels = document.querySelectorAll('.tab-panel');
   const showcaseSection = document.getElementById('showcase');
 
-  function activateTab(tabName, { scroll = false, focusTab = false } = {}) {
+  function activateTab(tabName, { scroll = false, scrollTarget = null, focusTab = false } = {}) {
     if (!tabName) return;
     let found = null;
     showcaseTabs.forEach(tab => {
@@ -130,8 +130,11 @@
     });
 
     if (focusTab) found.focus();
-    if (scroll && showcaseSection) {
-      showcaseSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const targetEl = scrollTarget ? document.getElementById(scrollTarget) : showcaseSection;
+    if (scroll && targetEl) {
+      requestAnimationFrame(() => {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     }
   }
 
@@ -153,14 +156,19 @@
   document.querySelectorAll('[data-tab-jump]').forEach(el => {
     el.addEventListener('click', e => {
       e.preventDefault();
-      activateTab(el.dataset.tabJump, { scroll: true });
+      activateTab(el.dataset.tabJump, {
+        scroll: true,
+        scrollTarget: el.dataset.scrollTarget || null
+      });
     });
   });
 
-  // Support deep links like #tab-gallery / #tab-brownies / #tab-about / #tab-menu
+  // Support deep links like #menu / #gallery / #brownies
   const initialHash = window.location.hash.replace('#', '');
-  if (['menu', 'gallery', 'brownies', 'about'].includes(initialHash)) {
+  if (['menu', 'gallery'].includes(initialHash)) {
     activateTab(initialHash);
+  } else if (initialHash === 'brownies' || initialHash === 'brownies-feature') {
+    activateTab('gallery', { scroll: true, scrollTarget: 'brownies-feature' });
   } else if (initialHash.startsWith('tab-')) {
     activateTab(initialHash.slice(4));
   }

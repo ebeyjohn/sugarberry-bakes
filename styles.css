@@ -2853,6 +2853,63 @@ button.treat-pill {
   }
 }
 
+/* Two-tab bar polish: always side-by-side cleanly on desktop and mobile */
+.showcase-tabs-two {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(158px, 1fr));
+  width: min(100%, 420px);
+  border-radius: var(--radius-pill);
+}
+
+.showcase-tabs-two .showcase-tab {
+  padding: 12px 18px;
+}
+
+.gallery-brownies-wrap {
+  margin-top: 28px;
+}
+
+.about-compact {
+  padding: 58px 0 62px;
+}
+
+.find-us-compact {
+  padding: 52px 0 60px;
+}
+
+@media (max-width: 680px) {
+  .showcase-tabs.showcase-tabs-two {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+    border-radius: var(--radius-pill);
+    padding: 5px;
+    gap: 5px;
+  }
+
+  .showcase-tabs-two .showcase-tab {
+    border-radius: var(--radius-pill);
+    padding: 11px 10px;
+    font-size: 0.88rem;
+  }
+
+  .gallery-brownies-wrap {
+    margin-top: 20px;
+  }
+
+  .about-compact {
+    padding: 40px 0 44px;
+  }
+
+  .about-badge {
+    width: min(100%, 240px);
+  }
+
+  .find-us-compact {
+    padding: 36px 0 46px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tab-panel.active {
     animation: none;

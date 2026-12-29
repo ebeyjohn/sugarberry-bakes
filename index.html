@@ -32,8 +32,7 @@
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#showcase" class="nav-link" data-tab-jump="gallery">Cake Photos</a>
         <a href="#showcase" class="nav-link" data-tab-jump="menu">Flavors &amp; Rates</a>
-        <a href="#showcase" class="nav-link" data-tab-jump="brownies">Brownies</a>
-        <a href="#showcase" class="nav-link" data-tab-jump="about">About Us</a>
+        <a href="#about" class="nav-link">About Us</a>
         <a href="#find-us" class="nav-link">Find Us</a>
       </nav>
 
@@ -60,8 +59,7 @@
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
     <a href="#showcase" class="nav-link" data-tab-jump="gallery">Cake Photos</a>
     <a href="#showcase" class="nav-link" data-tab-jump="menu">Flavors &amp; Rates</a>
-    <a href="#showcase" class="nav-link" data-tab-jump="brownies">Brownies</a>
-    <a href="#showcase" class="nav-link" data-tab-jump="about">About Us</a>
+    <a href="#about" class="nav-link">About Us</a>
     <a href="#find-us" class="nav-link">Find Us</a>
     <a href="https://wa.me/918281803693?text=Hi%20SugarBerry%20Bakes!%20I%20would%20love%20to%20order%20a%20homemade%20cake." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">Order on WhatsApp</a>
   </nav>
@@ -215,11 +213,11 @@
       </svg>
     </div>
 
-    <!-- Compact Tabbed Showcase -->
-    <section class="section section-blush showcase-section" id="showcase" aria-label="SugarBerry Bakes Menu, Photos, Brownies and Story">
+    <!-- Compact Two-Tab Showcase -->
+    <section class="section section-blush showcase-section" id="showcase" aria-label="SugarBerry Bakes Flavors and Cake Photos">
       <div class="container">
         <div class="showcase-tabs-wrap">
-          <div class="showcase-tabs" role="tablist" aria-label="Browse SugarBerry Bakes">
+          <div class="showcase-tabs showcase-tabs-two" role="tablist" aria-label="Browse SugarBerry Bakes">
             <button type="button" class="showcase-tab active" role="tab" id="tab-btn-menu" aria-selected="true" aria-controls="tab-menu" data-tab="menu">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
               <span>Flavors &amp; Rates</span>
@@ -227,14 +225,6 @@
             <button type="button" class="showcase-tab" role="tab" id="tab-btn-gallery" aria-selected="false" aria-controls="tab-gallery" data-tab="gallery">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" ry="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
               <span>Cake Photos</span>
-            </button>
-            <button type="button" class="showcase-tab" role="tab" id="tab-btn-brownies" aria-selected="false" aria-controls="tab-brownies" data-tab="brownies">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21H4a2 2 0 0 1-2-2v-6h20v6a2 2 0 0 1-2 2z"/><path d="M2 13l3-7h14l3 7"/></svg>
-              <span>Brownies</span>
-            </button>
-            <button type="button" class="showcase-tab" role="tab" id="tab-btn-about" aria-selected="false" aria-controls="tab-about" data-tab="about">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              <span>About Us</span>
             </button>
           </div>
         </div>
@@ -477,12 +467,12 @@
             <a href="https://wa.me/918281803693?text=Hi%20SugarBerry%20Bakes!%20I%27d%20like%20to%20enquire%20about%20Cupcakes." target="_blank" rel="noopener noreferrer" class="treat-pill">Cupcakes</a>
             <a href="https://wa.me/918281803693?text=Hi%20SugarBerry%20Bakes!%20I%27d%20like%20to%20enquire%20about%20Jar%20Cakes." target="_blank" rel="noopener noreferrer" class="treat-pill">Jar Cakes</a>
             <a href="https://wa.me/918281803693?text=Hi%20SugarBerry%20Bakes!%20I%27d%20like%20to%20enquire%20about%20Cakesicles." target="_blank" rel="noopener noreferrer" class="treat-pill">Cakesicles</a>
-            <button type="button" class="treat-pill" data-tab-jump="brownies">Brownies</button>
+            <button type="button" class="treat-pill" data-tab-jump="gallery" data-scroll-target="brownies-feature">Brownies</button>
           </div>
         </div>
         </div>
 
-        <!-- Tab 2: Cake Photos -->
+        <!-- Tab 2: Cake Photos (includes Brownies) -->
         <div class="tab-panel" id="tab-gallery" role="tabpanel" aria-labelledby="tab-btn-gallery" hidden>
           <div class="section-header tab-header">
           <span class="eyebrow">Sweet Creations</span>
@@ -600,11 +590,9 @@
             See more bakes on @sugarberry_bakes
           </a>
         </div>
-        </div>
 
-        <!-- Tab 3: Brownies -->
-        <div class="tab-panel" id="tab-brownies" role="tabpanel" aria-labelledby="tab-btn-brownies" hidden>
-          <div class="brownie-card">
+          <div class="gallery-brownies-wrap" id="brownies-feature">
+            <div class="brownie-card">
           <div class="brownie-media">
             <img src="assets/brownies.jpg" alt="Freshly baked homemade fudgy chocolate brownies with crackle tops" width="1000" height="750" />
           </div>
@@ -629,11 +617,22 @@
             </div>
           </div>
         </div>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Tab 4: About Us -->
-        <div class="tab-panel" id="tab-about" role="tabpanel" aria-labelledby="tab-btn-about" hidden>
-          <div class="about-grid"><div class="about-badge-wrap">
+    <!-- Scalloped Frosting Divider into Cream About -->
+    <div class="wave-divider" aria-hidden="true" style="background: var(--blush-soft);">
+      <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+        <path d="M0,20 Q30,40 60,20 T120,20 T180,20 T240,20 T300,20 T360,20 T420,20 T480,20 T540,20 T600,20 T660,20 T720,20 T780,20 T840,20 T900,20 T960,20 T1020,20 T1080,20 T1140,20 T1200,20 L1200,40 L0,40 Z" fill="#fffafb"/>
+      </svg>
+    </div>
+
+    <!-- About Section (Below Tabs) -->
+    <section class="section section-cream about-compact" id="about" aria-labelledby="aboutHeading">
+      <div class="container">
+        <div class="about-grid"><div class="about-badge-wrap">
           <img src="assets/badge-round.png" alt="Sugar Berry round emblem: Fresh Home Baked Cakes, Ooramana P.O, Ramamangalam" class="about-badge" loading="lazy" />
         </div>
         <div class="about-copy">
@@ -683,20 +682,19 @@
               </div>
             </div>
           </div>
-        </div></div>
         </div>
       </div>
     </section>
 
-    <!-- Scalloped Frosting Divider into Cream -->
-    <div class="wave-divider" aria-hidden="true" style="background: var(--blush-soft);">
+    <!-- Scalloped Frosting Divider into Blush Order Banner -->
+    <div class="wave-divider" aria-hidden="true" style="background: var(--cream);">
       <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
-        <path d="M0,20 Q30,40 60,20 T120,20 T180,20 T240,20 T300,20 T360,20 T420,20 T480,20 T540,20 T600,20 T660,20 T720,20 T780,20 T840,20 T900,20 T960,20 T1020,20 T1080,20 T1140,20 T1200,20 L1200,40 L0,40 Z" fill="#fffafb"/>
+        <path d="M0,20 Q30,0 60,20 T120,20 T180,20 T240,20 T300,20 T360,20 T420,20 T480,20 T540,20 T600,20 T660,20 T720,20 T780,20 T840,20 T900,20 T960,20 T1020,20 T1080,20 T1140,20 T1200,20 L1200,40 L0,40 Z" fill="#fcf0f2"/>
       </svg>
     </div>
 
     <!-- Simple Direct WhatsApp Banner -->
-    <section class="section section-cream" id="order" aria-labelledby="orderHeading">
+    <section class="section section-blush" id="order" aria-labelledby="orderHeading">
       <div class="container">
         <div class="wa-banner reveal">
           <button type="button" class="wish-cake-btn" id="wishCakeBtn" aria-label="Blow out the birthday candle to make a wish">
@@ -754,6 +752,13 @@
         </div>
       </div>
     </section>
+
+    <!-- Scalloped Frosting Divider into Cream Find Us -->
+    <div class="wave-divider" aria-hidden="true" style="background: var(--blush-soft);">
+      <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+        <path d="M0,20 Q30,40 60,20 T120,20 T180,20 T240,20 T300,20 T360,20 T420,20 T480,20 T540,20 T600,20 T660,20 T720,20 T780,20 T840,20 T900,20 T960,20 T1020,20 T1080,20 T1140,20 T1200,20 L1200,40 L0,40 Z" fill="#fffafb"/>
+      </svg>
+    </div>
 
     <!-- Find Us & Contact -->
     <section class="section section-cream find-us-compact" id="find-us" aria-labelledby="findUsHeading">
@@ -859,9 +864,9 @@
         </a>
 
         <div class="footer-links">
-          <a href="#showcase" data-tab-jump="gallery">Cake Photos</a>
           <a href="#showcase" data-tab-jump="menu">Flavors &amp; Rates</a>
-          <a href="#showcase" data-tab-jump="brownies">Brownies</a>
+          <a href="#showcase" data-tab-jump="gallery">Cake Photos</a>
+          <a href="#about">About Us</a>
           <a href="https://wa.me/918281803693?text=Hi%20SugarBerry%20Bakes!%20I%20would%20love%20to%20order%20a%20cake." target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a href="https://www.instagram.com/sugarberry_bakes?hvrq=YWpqNzd6cGtidHFh" target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href="https://maps.app.goo.gl/iMBBjoRUoYq9gPYU7?g_st=ac" target="_blank" rel="noopener noreferrer">Google Maps</a>
